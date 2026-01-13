@@ -1,50 +1,136 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+==================
+Version change: N/A → 1.0.0 (initial ratification)
+Modified principles: N/A (initial)
+Added sections:
+  - Core Principles (5 principles)
+  - Technology Stack
+  - Development Workflow
+  - Governance
+Removed sections: N/A
+Templates requiring updates:
+  - .specify/templates/plan-template.md ✅ (compatible - no changes needed)
+  - .specify/templates/spec-template.md ✅ (compatible - no changes needed)
+  - .specify/templates/tasks-template.md ✅ (compatible - no changes needed)
+Follow-up TODOs: None
+-->
+
+# Scientific Graphing Calculator Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Test-Driven Development (NON-NEGOTIABLE)
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+All feature development MUST follow the TDD Red-Green-Refactor cycle:
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+1. **Red**: Write failing tests FIRST (unit tests with Vitest, E2E tests with Playwright)
+2. **Green**: Implement minimum code to pass tests
+3. **Refactor**: Clean up while keeping tests green
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+- No production code without a corresponding failing test
+- Tests MUST be written and approved before implementation begins
+- E2E tests with Playwright are REQUIRED for all user-facing features
+- Unit tests with Vitest are REQUIRED for all business logic and utilities
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### II. Security-First Dependencies
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+All npm packages MUST pass security validation:
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- `npm audit` MUST report zero vulnerabilities before any merge
+- No packages with known CVEs are permitted
+- Dependencies MUST be pinned to specific versions in `package.json`
+- Regular dependency audits MUST be performed (minimum weekly)
+- Use `npm audit fix` proactively; escalate unfixable vulnerabilities immediately
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### III. Component-Based Architecture
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+The application MUST use MUI (Material-UI) components exclusively:
+
+- All UI components MUST be MUI components or custom components built on MUI primitives
+- Dark mode MUST be the default and only theme (no light mode toggle required)
+- Consistent theming via MUI's `ThemeProvider` is REQUIRED
+- Custom styling MUST use MUI's `sx` prop or `styled()` API—no raw CSS files
+- Accessibility (a11y) standards from MUI MUST be preserved
+
+### IV. Scientific Calculator Domain
+
+The calculator MUST support scientific graphing functionality:
+
+- Basic arithmetic operations (add, subtract, multiply, divide)
+- Scientific functions (trigonometric, logarithmic, exponential)
+- Graphing capabilities for mathematical functions
+- Expression parsing and evaluation with proper operator precedence
+- Clear error handling for invalid expressions
+
+### V. Simplicity & YAGNI
+
+Start simple and avoid premature optimization:
+
+- Implement only what is explicitly required
+- No speculative features or "nice-to-haves" without explicit approval
+- Prefer composition over inheritance
+- Keep components small and focused (single responsibility)
+- Avoid unnecessary abstractions—direct solutions preferred
+
+## Technology Stack
+
+**Framework**: React 18+ with Vite  
+**Language**: TypeScript (strict mode enabled)  
+**UI Library**: MUI (Material-UI) v5+  
+**Theme**: Dark mode only  
+**Unit Testing**: Vitest  
+**E2E Testing**: Playwright  
+**Package Manager**: npm  
+**Build Tool**: Vite  
+
+**Required Configuration**:
+
+- TypeScript `strict: true` in `tsconfig.json`
+- ESLint with recommended React and TypeScript rules
+- Prettier for code formatting
+- Playwright configured for Chromium, Firefox, and WebKit
+
+## Development Workflow
+
+### Quality Gates
+
+All code MUST pass these gates before merge:
+
+1. **Tests Pass**: All Vitest unit tests and Playwright E2E tests MUST pass
+2. **Security Audit**: `npm audit` MUST report zero vulnerabilities
+3. **Type Check**: `tsc --noEmit` MUST pass with no errors
+4. **Lint**: ESLint MUST pass with no errors (warnings acceptable)
+5. **Format**: Code MUST be Prettier-formatted
+
+### Commit Standards
+
+- Commits MUST be atomic and focused
+- Commit messages MUST follow conventional commits format
+- Each commit SHOULD leave the codebase in a working state
+
+### Testing Requirements
+
+- **Unit Tests**: All utility functions, hooks, and business logic
+- **Component Tests**: All MUI component compositions
+- **E2E Tests**: All user journeys and critical paths
+- Test files MUST be co-located with source files or in dedicated `__tests__` directories
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other development practices for this project.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Amendment Process**:
+
+1. Propose change with rationale
+2. Document impact on existing code
+3. Update version according to semver rules
+4. Update all dependent artifacts
+
+**Compliance**:
+
+- All PRs MUST verify compliance with these principles
+- Violations MUST be justified in writing and approved
+- Constitution checks are REQUIRED before implementation begins
+
+**Version**: 1.0.0 | **Ratified**: 2026-01-13 | **Last Amended**: 2026-01-13
